@@ -1,0 +1,31 @@
+name: Update opportunity listings
+on:
+  schedule:
+    - cron: '23 12 * * *' # Daily 12:23 UTC, approximately 7:23 a.m. Colombia
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: opportunity-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate official structured vacancy feeds and deadlines
+        run: python automation/update.py
+      - name: Commit updated opportunities
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add opportunities.js automation/published.json
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update research opportunities from feeds'
+            git push
+          fi
