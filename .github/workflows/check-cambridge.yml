@@ -6,14 +6,16 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Inspect feed without publishing
+      - name: Inspect official detail pages without publishing
         run: python automation/cambridge_adapter.py
       - uses: actions/upload-artifact@v4
         with:
-          name: cambridge-review-report
-          path: automation/cambridge_review.json
+          name: cambridge-review-enhanced
+          path: automation/cambridge_review_enhanced.json
+          if-no-files-found: error
