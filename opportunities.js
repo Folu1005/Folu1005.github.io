@@ -1,2 +1,2 @@
-// No fictional vacancies are published. Daily automation populates this file from approved sources.
+// Verified structured feeds only; check employer pages before applying.
 const opportunities = [];
